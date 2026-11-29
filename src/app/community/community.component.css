@@ -137,12 +137,13 @@
 }
 .nights-grid {
   display: grid;
-  grid-template-columns: 1.05fr .95fr;
+  grid-template-columns: 1fr;
   min-height: 500px;
 }
 .nights-image {
   position: relative;
-  min-height: 500px;
+  min-height: 520px;
+  order: 2;
   background: linear-gradient(0deg,#160b22b8,transparent 65%),url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85') center/cover;
 }
 .image-label {
@@ -175,40 +176,49 @@
   color: var(--pink);
 }
 .nights-copy {
-  padding: 30px 0 30px 70px;
-  align-self: center;
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(300px, .85fr);
+  column-gap: 70px;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 0 50px;
+  align-items: start;
+}
+.nights-copy > .mini-label {
+  grid-column: 1 / -1;
+  margin-bottom: 22px;
 }
 .nights-copy h2 {
-  margin-bottom: 25px;
-}
-.nights-copy h2 em {
-  color: var(--cyan);
-  text-shadow: 0 0 25px #62edee55;
+  grid-column: 1;
+  grid-row: 2 / span 3;
+  margin: 0;
+  font-size: clamp(72px, 7vw, 105px);
 }
 .nights-copy p {
-  max-width: 380px;
+  grid-column: 2;
+  max-width: 430px;
+  margin: 8px 0 0;
+  font-size: 16px;
 }
-.event-details {
-  display: flex;
-  gap: 45px;
-  padding: 20px 0 25px;
-  margin: 12px 0 24px;
-  border-top: 1px solid #ffffff2b;
-  border-bottom: 1px solid #ffffff2b;
+.nights-copy .event-details {
+  grid-column: 2;
+  width: 100%;
+  gap: 32px;
 }
-.event-details div {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
+.nights-copy .button {
+  grid-column: 2;
+  justify-self: start;
 }
-.event-details span {
-  font-size: 9px;
-  color: #a6a2b1;
-  letter-spacing: 1.4px;
-  font-weight: 700;
+.nights-image {
+  min-height: 560px;
 }
-.event-details strong {
-  font-size: 12px;
+.image-caption {
+  font-size: 54px;
+  line-height: .82;
+}
+.image-caption em {
+  color: var(--cyan);
+  font-style: italic;
 }
 @media(max-width:800px) {
   .intro-grid {
@@ -222,10 +232,11 @@
     margin-top: 55px;
   }
   .nights-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
   }
   .nights-copy {
-    padding-left: 30px;
+    display: block;
+    padding: 0 0 35px;
   }
   .nights-image {
     min-height: 430px;
@@ -256,11 +267,13 @@
   .nights-grid {
     grid-template-columns: 1fr;
   }
-  .nights-image {
-    min-height: 350px;
-  }
   .nights-copy {
-    padding: 35px 0 0;
+    order: -1;
+    max-width: 760px;
+    padding: 0 0 45px;
+  }
+  .nights-image {
+    min-height: 520px;
   }
   .event-details {
     flex-direction: row;
