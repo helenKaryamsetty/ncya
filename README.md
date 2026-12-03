@@ -6,7 +6,7 @@ This project was generated with [Angular CLI](https://github.com/angular/angular
 
 - `src/app/app.component.*` composes the page from standalone components.
 - `src/app/hero/` contains the header and hero component's TypeScript, HTML, and CSS.
-- `src/app/community/` contains the community, nights, and events component's TypeScript, HTML, and CSS.
+- `src/app/community/` contains the community and events component's TypeScript, HTML, and CSS.
 - `src/app/connect/` contains the connection cards, contact form, church section, and footer component's TypeScript, HTML, and CSS. Its TypeScript manages the WhatsApp link and prayer QR code.
 - `src/styles.css` contains shared design tokens, resets, and reusable layout and button styles. Feature-specific styles live alongside each component.
 
